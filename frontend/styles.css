@@ -1,0 +1,135 @@
+:root {
+  --bg: #0b0d0e;
+  --bg-2: #0f1618;
+  --bg-3: #111;
+  --text: #bdbdbd;
+  --accent: #D4AF37;
+  --card-bg: rgba(255,255,255,0.04);
+  --border: #333;
+}
+
+/* GENERAL */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--bg-2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand img {
+  width: 54px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.brand h1 {
+  color: var(--accent);
+  margin: 0;
+}
+.brand p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.menu button {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+  text-align: left;
+  transition: 0.3s;
+}
+.menu button:hover,
+.menu button.active {
+  background: rgba(212,175,55,0.15);
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+}
+
+/* FOOTER, HEADER, CARDS */
+.header-block {
+  grid-column: 2/3;
+  padding: 20px;
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+main {
+  padding: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--accent);
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+/* MOBILE */
+.hamburger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    width: 260px;
+    height: 100%;
+    transition: left .3s;
+    z-index: 10;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  .hamburger {
+    display: block;
+    border: 1px solid var(--border);
+    padding: 8px;
+    background: transparent;
+    color: var(--text);
+  }
+}
+
+.light {
+  --bg: #f6f7f8;
+  --bg-2: #ffffff;
+  --bg-3: #f0f2f4;
+  --text: #222;
+  --accent: #C19A2B;
+  --card-bg: rgba(0,0,0,0.05);
+  --border: #ccc;
+}
